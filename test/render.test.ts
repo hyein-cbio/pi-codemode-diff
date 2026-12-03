@@ -167,7 +167,7 @@ for (const rootTool of ["codemode", "codemode_o"]) test(`${rootTool}: original r
   type Context = Parameters<typeof render>[3];
   const context: Context = {
     // Pi 1.1+ supplies these fields. Spreading also supports the older SDK.
-    ...{ durationMs: undefined, outputPad: 0 },
+    ...{ durationMs: undefined, outputPad: 0, keyText: () => "", keyHint: () => "" },
     args: { code: "..." }, toolCallId: "root", invalidate() {}, lastComponent: undefined,
     state: {}, cwd: "/tmp", executionStarted: true, argsComplete: true, isPartial: false,
     expanded: false, showImages: true, isError: false,
@@ -194,7 +194,7 @@ for (const rootTool of ["codemode", "codemode_o"]) test(`${rootTool}: live parti
   capture.start("root", rootTool);
   capture.start("root/1", "edit", "root");
   const context: Parameters<typeof render>[3] = {
-    ...{ durationMs: undefined, outputPad: 0 },
+    ...{ durationMs: undefined, outputPad: 0, keyText: () => "", keyHint: () => "" },
     args: {}, toolCallId: "root", invalidate() { invalidated++; }, lastComponent: undefined,
     state: {}, cwd: "/tmp", executionStarted: true, argsComplete: true, isPartial: true,
     expanded: false, showImages: true, isError: false,
