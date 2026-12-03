@@ -40,7 +40,7 @@ function harness() {
   } as unknown as ExtensionAPI, capture);
   const render = (data: unknown, expanded = false) => renderer!({
     type: "custom", id: "entry", parentId: null, timestamp: "now", customType: PIG_ENTRY_TYPE, data,
-  }, { expanded }, theme);
+  }, { expanded, keyText: () => "", keyHint: () => "" }, theme);
   return { capture, entries, publish, render };
 }
 

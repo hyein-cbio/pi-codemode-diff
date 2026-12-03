@@ -36,17 +36,18 @@ class DiffPreview implements Component {
   render(width: number): string[] {
     if (this.width !== width || !this.lines) {
       const { visualLines, skippedCount } = truncateToVisualLines(this.text, PREVIEW_LINES, width, 0, "start");
-      this.lines = visualLines;
+      const lines = [...visualLines];
       if (skippedCount) {
-        this.lines = [...visualLines, truncateToWidth(
+        lines.push(truncateToWidth(
           `${this.theme.fg("muted", `… (${skippedCount} more lines,`)} ${expandHint(this.theme)}${this.theme.fg("muted", ")")}`,
           width,
           "…",
-        )];
+        ));
       }
+      this.lines = lines;
       this.width = width;
     }
-    return this.lines;
+    return this.lines ?? [];
   }
 
   invalidate(): void {
